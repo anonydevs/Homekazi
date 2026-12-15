@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">HomeKazi</string>
+    <string name="tagline">Trusted home pros on your schedule</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="role_employer_label">I\'m looking for services</string>
+    <string name="role_worker_label">I offer services</string>
+    <string name="cat_house_cleaning">House Cleaning</string>
+    <string name="cat_laundry">Laundry Care</string>
+    <string name="cat_landscaping">Landscaping</string>
+    <string name="book_now">Book Now</string>
+</resources>

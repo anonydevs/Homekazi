@@ -1,0 +1,6 @@
+{
+  "name": "HomeKazi",
+  "description": "Home services marketplace connecting employers with workers for house cleaning, laundry, and landscaping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing role mode, location, interests, and saved worker IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Public display name" },
+        "email": { "type": "string", "description": "Account email address (owner-private)" },
+        "activeRole": { "type": "string", "enum": ["employer", "worker"], "description": "Current marketplace role" },
+        "location": { "type": "string", "description": "Neighborhood or city" },
+        "serviceInterests": { "type": "array", "description": "Preferred service categories (max 6)" },
+        "favoriteWorkerIds": { "type": "array", "description": "Saved worker UIDs (max 50)" },
+        "onboardingDone": { "type": "boolean", "description": "Whether onboarding has been completed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "activeRole", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Worker service offering visible in the marketplace.",
+      "type": "object",
+      "properties": {
+        "workerId": { "type": "string", "description": "Worker UID" },
+        "workerName": { "type": "string", "description": "Worker display name" },
+        "category": { "type": "string", "enum": ["house_cleaning", "laundry", "landscaping"] },
+        "title": { "type": "string", "description": "Listing headline" },
+        "description": { "type": "string", "description": "Detailed scope of service" },
+        "bio": { "type": "string", "description": "Worker bio and experience summary" },
+        "pricingType": { "type": "string", "enum": ["hourly", "fixed", "per_job"] },
+        "priceAmount": { "type": "number", "description": "Service price in USD" },
+        "serviceArea": { "type": "string", "description": "Neighborhood or coverage zone" },
+        "availabilityDays": { "type": "array", "description": "Available weekdays (max 7)" },
+        "portfolioTags": { "type": "array", "description": "Highlights or portfolio item labels (max 6)" },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified"] },
+        "featured": { "type": "boolean", "description": "Admin-curated featured flag" },
+        "active": { "type": "boolean", "description": "Whether listing is live for booking" },
+        "completedJobsCount": { "type": "integer", "description": "Completed bookings count" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "workerId",
+        "workerName",
+        "category",
+        "title",
+        "description",
+        "pricingType",
+        "priceAmount",
+        "serviceArea",
+        "availabilityDays",
+        "verificationStatus",
+        "featured",
+        "active",
+        "completedJobsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkerVerification": {
+      "title": "WorkerVerification",
+      "description": "Worker ID verification request reviewed by platform admins.",
+      "type": "object",
+      "properties": {
+        "workerId": { "type": "string", "description": "Worker UID matching document ID" },
+        "workerName": { "type": "string" },
+        "idType": { "type": "string", "enum": ["national_id", "passport", "drivers_license"] },
+        "documentRefLabel": { "type": "string", "description": "Selected verification file reference label" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string", "description": "Optional reviewer notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["workerId", "workerName", "idType", "documentRefLabel", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service booking linking an employer and worker.",
+      "type": "object",
+      "properties": {
+        "employerId": { "type": "string" },
+        "employerName": { "type": "string" },
+        "workerId": { "type": "string" },
+        "workerName": { "type": "string" },
+        "listingId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "category": { "type": "string", "enum": ["house_cleaning", "laundry", "landscaping"] },
+        "scheduledDate": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "serviceAddress": { "type": "string" },
+        "notes": { "type": "string" },
+        "totalPrice": { "type": "number" },
+        "pricingType": { "type": "string", "enum": ["hourly", "fixed", "per_job"] },
+        "paymentMethod": { "type": "string", "enum": ["card", "mpesa", "cash_on_arrival"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "in_progress", "completed", "cancelled"] },
+        "reviewed": { "type": "boolean" },
+        "disputeFlagged": { "type": "boolean" },
+        "disputeReason": { "type": "string" },
+        "participantIds": { "type": "array", "description": "Exactly [employerId, workerId]" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "employerId",
+        "employerName",
+        "workerId",
+        "workerName",
+        "listingId",
+        "serviceTitle",
+        "category",
+        "scheduledDate",
+        "scheduledTime",
+        "serviceAddress",
+        "totalPrice",
+        "pricingType",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "reviewed",
+        "disputeFlagged",
+        "participantIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message inside a booking thread.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["employer", "worker"] },
+        "text": { "type": "string" },
+        "participantIds": { "type": "array", "description": "Denormalized [employerId, workerId] from parent booking" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["bookingId", "senderId", "senderName", "senderRole", "text", "participantIds", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Post-completion rating and comment left by an employer.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "listingId": { "type": "string" },
+        "workerId": { "type": "string" },
+        "employerId": { "type": "string" },
+        "employerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["bookingId", "listingId", "workerId", "employerId", "employerName", "rating", "comment", "visible", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and role/favorite settings"
+    },
+    "/service_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/ServiceListing" },
+      "description": "Marketplace service listings published by workers"
+    },
+    "/worker_verifications/{workerId}": {
+      "schema": { "$ref": "#/entities/WorkerVerification" },
+      "description": "Worker ID verification documents and approval states"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Service bookings between employers and workers"
+    },
+    "/bookings/{bookingId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time booking chat thread messages"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified post-completion reviews"
+    }
+  }
+}
